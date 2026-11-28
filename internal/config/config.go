@@ -92,7 +92,12 @@ type Config struct {
 	QueueBackend string
 	// PubSubProject vacio = se toma del servidor de metadatos de GCE.
 	PubSubProject string
-	PubSubTopic   string // topic de tareas (lo crea deploy/gcp/cloudrun.sh pubsub)
+	PubSubTopic   string // topic de tareas (lo crea deploy/terraform)
+	// PubSubBadgeTopic (Entrega 5): topic propio de la emision de insignias,
+	// que consume la Cloud Function mooc-badge (disparador de Eventarc). Vacio
+	// = la insignia viaja por PubSubTopic y la ejecuta el worker, como en la
+	// Entrega 4. Ver BadgeEnFuncion.
+	PubSubBadgeTopic string
 	// PushAudience: audiencia OIDC que el worker exige en el token del push.
 	// Es la URL del propio servicio worker. Vacio = no se valida (solo local).
 	PushAudience string
@@ -164,11 +169,12 @@ func Load() Config {
 		QueueMetricsInterval: time.Duration(envInt("QUEUE_METRICS_INTERVAL_SECONDS", 30)) * time.Second,
 		QueueMetricsProject:  env("QUEUE_METRICS_PROJECT", ""),
 
-		QueueBackend:  env("QUEUE_BACKEND", "asynq"),
-		PubSubProject: env("PUBSUB_PROJECT", ""),
-		PubSubTopic:   env("PUBSUB_TOPIC", "mooc-tasks"),
-		PushAudience:  env("PUBSUB_PUSH_AUDIENCE", ""),
-		PushSAEmail:   env("PUBSUB_PUSH_SA", ""),
+		QueueBackend:     env("QUEUE_BACKEND", "asynq"),
+		PubSubProject:    env("PUBSUB_PROJECT", ""),
+		PubSubTopic:      env("PUBSUB_TOPIC", "mooc-tasks"),
+		PubSubBadgeTopic: env("PUBSUB_BADGE_TOPIC", ""),
+		PushAudience:     env("PUBSUB_PUSH_AUDIENCE", ""),
+		PushSAEmail:      env("PUBSUB_PUSH_SA", ""),
 
 		AntimalwareMode: env("ANTIMALWARE_MODE", "stub"),
 		ClamAVAddr:      env("CLAMAV_ADDR", ""),
@@ -180,6 +186,14 @@ func Load() Config {
 		OTelSampleRatio: envFloat("OTEL_SAMPLE_RATIO", 1.0),
 	}
 	return cfg
+}
+
+// BadgeEnFuncion indica que la emision de insignias la ejecuta la Cloud
+// Function (Entrega 5) y no el worker. Solo aplica con Pub/Sub y con un topic
+// de insignias DISTINTO del de tareas: si fueran el mismo, el worker se
+// reenviaria la tarea a si mismo en bucle.
+func (c Config) BadgeEnFuncion() bool {
+	return c.QueueBackend == "pubsub" && c.PubSubBadgeTopic != "" && c.PubSubBadgeTopic != c.PubSubTopic
 }
 
 // Describe se imprime al arrancar. Nunca incluye secretos.

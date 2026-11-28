@@ -1,0 +1,5 @@
+# Copiar a backend.hcl (no se versiona) y usar con:
+#   terraform init -backend-config=backend.hcl
+# El bucket se crea una sola vez fuera de Terraform (ver README, "Prerrequisitos").
+bucket = "dsc-uniandes-20262-tfstate"
+prefix = "mooc/entrega5"

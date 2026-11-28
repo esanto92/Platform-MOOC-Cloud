@@ -14,7 +14,7 @@ import (
 func NewPublisher(ctx context.Context, cfg config.Config) (Publisher, error) {
 	switch cfg.QueueBackend {
 	case "pubsub":
-		return NewPubSubPublisher(ctx, cfg.PubSubProject, cfg.PubSubTopic)
+		return NewPubSubPublisher(ctx, cfg.PubSubProject, cfg.PubSubTopic, cfg.PubSubBadgeTopic)
 	case "asynq", "":
 		return NewClient(cfg.RedisAddr, cfg.RedisPassword), nil
 	default:

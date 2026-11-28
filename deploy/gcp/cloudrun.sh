@@ -2,6 +2,11 @@
 # =====================================================================
 # Despliegue en Cloud Run (Entrega 4: Cloud Run + Cloud Pub/Sub).
 #
+# HISTORICO desde la Entrega 5: el despliegue lo gestiona Terraform
+# (deploy/terraform, ver su README). No usar este script sobre un entorno
+# gestionado por Terraform: el siguiente 'terraform apply' revertiria lo que
+# cambie. Se conserva como referencia de la Entrega 4.
+#
 #   Navegador --> mooc-web (Cloud Run, Next.js BFF) --HTTPS--> mooc-api (Cloud Run)
 #                                                                |  publica tareas
 #                                                                v
