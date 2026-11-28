@@ -6,6 +6,8 @@
 # Uso:
 #   export PROJECT=dsc-uniandes-20262
 #   ./deploy/gcp/verificar-e5.sh estado                 # funcion, disparador, topics (solo lectura)
+#   ./deploy/gcp/verificar-e5.sh aprobar                # FLUJO REAL: un estudiante aprueba un curso,
+#                                                       # la API publica la tarea y la funcion emite
 #   ./deploy/gcp/verificar-e5.sh emitir <inscripcion>   # publica badge:issue y muestra el resultado
 #   ./deploy/gcp/verificar-e5.sh duplicar <inscripcion> # republica el MISMO mensaje: no debe duplicar
 #   ./deploy/gcp/verificar-e5.sh logs                   # ultimas lineas de la funcion
@@ -18,8 +20,13 @@
 # El flujo normal (aprobar desde la aplicacion) publica exactamente el mismo
 # mensaje; este script solo lo hace a mano para la demostracion.
 #
-# Solo lee el estado de GCP, salvo 'emitir' y 'duplicar', que publican un
-# mensaje en el topic de insignias.
+# 'aprobar' crea datos de prueba en la plataforma (un profesor, un curso
+# publicado y un estudiante, con correos *@mooc.local) usando la contrasena
+# del administrador, que lee de Secret Manager sin mostrarla. Imprime el id
+# de la inscripcion para usarlo despues con 'duplicar'.
+#
+# 'estado' y 'logs' solo leen; 'emitir' y 'duplicar' publican un mensaje en
+# el topic de insignias. Requiere curl y jq.
 # =====================================================================
 set -euo pipefail
 
@@ -65,7 +72,7 @@ paso_estado() {
   say "Recursos etiquetados por Terraform (Cloud Run)"
   gcloud run services list --project="$PROJECT" --region="$REGION" \
     --filter='metadata.labels.gestionado-por=terraform' \
-    --format='table(metadata.name,metadata.labels.version,status.url)'
+    --format='table(metadata.name,spec.template.metadata.labels.version,status.latestReadyRevisionName,status.url)'
 }
 
 paso_emitir() {
@@ -85,6 +92,81 @@ paso_emitir() {
   fi
 }
 
+# json_post <url> <token> <cuerpo>: POST autenticado que devuelve el JSON.
+json_post() {
+  curl -sS -X POST "$1" -H "Authorization: Bearer $2" -H 'Content-Type: application/json' -d "$3"
+}
+
+login() {
+  curl -sS -X POST "$API/auth/login" -H 'Content-Type: application/json' \
+    -d "{\"email\":\"$1\",\"password\":\"$2\"}" | jq -r '.access_token // empty'
+}
+
+paso_aprobar() {
+  local stamp admin_pass admin prof_email prof est_email est curso slug version modulo unidad
+  local quiz inscripcion outline texto quiz_est intento q o
+  API="$(url_api)/api/v1"
+  stamp="$(date +%s)"
+
+  say "1. Login del administrador ($API)"
+  admin_pass="$(gcloud secrets versions access latest --secret=mooc-run-admin-password --project="$PROJECT")"
+  admin="$(login "${ADMIN_EMAIL:-admin@mooc.local}" "$admin_pass")"
+  unset admin_pass
+  [ -n "$admin" ] || { echo "No se pudo iniciar sesion como administrador" >&2; exit 1; }
+
+  say "2. El administrador crea un profesor y un estudiante (quedan verificados)"
+  prof_email="profe-e5-$stamp@mooc.local"; est_email="estudiante-e5-$stamp@mooc.local"
+  json_post "$API/admin/users" "$admin" \
+    "{\"email\":\"$prof_email\",\"full_name\":\"Profesora Entrega 5\",\"password\":\"Profesor2026\",\"role\":\"teacher\"}" | jq -c '{id,email,role}'
+  json_post "$API/admin/users" "$admin" \
+    "{\"email\":\"$est_email\",\"full_name\":\"Estudiante Entrega 5\",\"password\":\"Estudiante2026\",\"role\":\"student\"}" | jq -c '{id,email,role}'
+  prof="$(login "$prof_email" Profesor2026)"; est="$(login "$est_email" Estudiante2026)"
+
+  say "3. El profesor arma y publica un curso con un quiz"
+  curso="$(json_post "$API/courses" "$prof" \
+    "{\"title\":\"Serverless $stamp\",\"summary\":\"Curso de la Entrega 5\",\"category\":\"cloud\",\"level\":\"beginner\"}")"
+  slug="$(echo "$curso" | jq -r .slug)"; version="$(echo "$curso" | jq -r .draft_version.id)"
+  modulo="$(json_post "$API/versions/$version/modules" "$prof" '{"title":"Modulo 1"}' | jq -r .id)"
+  unidad="$(json_post "$API/modules/$modulo/units" "$prof" '{"title":"Unidad 1"}' | jq -r .id)"
+  json_post "$API/units/$unidad/resources" "$prof" \
+    '{"type":"rich_text","title":"Lectura","content_md":"# Funciones\n\nContenido.","required":true}' >/dev/null
+  quiz="$(json_post "$API/units/$unidad/resources" "$prof" '{"type":"quiz","title":"Quiz","required":true}' | jq -r .quiz_id)"
+  json_post "$API/quizzes/$quiz/questions" "$prof" \
+    '{"prompt":"Que activa la funcion de insignias?","options":[{"text":"Un mensaje de Pub/Sub","is_correct":true},{"text":"Un cron","is_correct":false}]}' >/dev/null
+  json_post "$API/versions/$version/publish" "$prof" '{}' | jq -c '{status,version_number}'
+  echo "curso: $slug"
+
+  say "4. El estudiante se inscribe, completa la lectura y aprueba el quiz"
+  inscripcion="$(json_post "$API/enrollments" "$est" "{\"slug\":\"$slug\"}" | jq -r .id)"
+  outline="$(curl -sS "$API/enrollments/$inscripcion/outline" -H "Authorization: Bearer $est")"
+  texto="$(echo "$outline" | jq -r '.modules[0].units[0].resources[] | select(.type=="rich_text") | .stable_id')"
+  quiz_est="$(echo "$outline" | jq -r '.modules[0].units[0].resources[] | select(.type=="quiz") | .quiz_id')"
+  for ev in open complete; do
+    json_post "$API/progress/events" "$est" \
+      "{\"enrollment_id\":\"$inscripcion\",\"resource_stable_id\":\"$texto\",\"event_type\":\"$ev\"}" >/dev/null
+  done
+  intento="$(json_post "$API/quizzes/$quiz_est/attempts" "$est" '{}')"
+  q="$(echo "$intento" | jq -r '.questions[0].stable_id')"
+  o="$(echo "$intento" | jq -r '.questions[0].options[] | select(.text=="Un mensaje de Pub/Sub") | .stable_id')"
+  curl -sS -X POST "$API/attempts/$(echo "$intento" | jq -r .id)/submit" \
+    -H "Authorization: Bearer $est" -H 'Content-Type: application/json' -H "Idempotency-Key: e5-$stamp" \
+    -d "{\"answers\":{\"$q\":[\"$o\"]}}" | jq -c '{score,passed,progress}'
+  echo "inscripcion aprobada: $inscripcion"
+  echo "(la API publico badge:issue en $TOPIC; la ejecuta la Cloud Function)"
+
+  say "5. Esperando ${ESPERA}s a que la funcion emita la insignia"
+  sleep "$ESPERA"
+  logs 10m 20 | grep -- "$inscripcion" || echo "(aun sin lineas: '$0 logs')"
+
+  say "6. Resultado visto por el estudiante y verificacion publica"
+  curl -sS "$API/badges" -H "Authorization: Bearer $est" | jq -c '.data'
+  local codigo
+  codigo="$(curl -sS "$API/badges" -H "Authorization: Bearer $est" | jq -r '.data[0].public_code // empty')"
+  [ -n "$codigo" ] && curl -sS "$API/public/badges/$codigo" | jq -c .
+  echo
+  echo "Para probar una reentrega: $0 duplicar $inscripcion"
+}
+
 paso_duplicar() {
   local inscripcion="${1:?falta el id de la inscripcion}"
   say "Republicando el MISMO mensaje (simula una reentrega de Pub/Sub)"
@@ -98,11 +180,12 @@ paso_duplicar() {
     --project="$PROJECT" --freshness=10m --limit=5 --format='value(timestamp,textPayload)'
 }
 
-[ "$#" -gt 0 ] || { sed -n '2,24p' "$0"; exit 1; }
+[ "$#" -gt 0 ] || { sed -n '2,29p' "$0"; exit 1; }
 case "$1" in
   estado) paso_estado ;;
+  aprobar) paso_aprobar ;;
   emitir) paso_emitir "${2:-}" ;;
   duplicar) paso_duplicar "${2:-}" ;;
   logs) logs 30m 30 ;;
-  *) echo "Paso desconocido: $1" >&2; sed -n '2,24p' "$0"; exit 1 ;;
+  *) echo "Paso desconocido: $1" >&2; sed -n '2,29p' "$0"; exit 1 ;;
 esac
