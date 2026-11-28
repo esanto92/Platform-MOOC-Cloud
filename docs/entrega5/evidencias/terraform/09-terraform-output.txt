@@ -1,0 +1,15 @@
+funcion = {
+  "codigo" = "insignia-5abccad75ee9d3ee6169339b99059a59.zip"
+  "estado" = "ACTIVE"
+  "nombre" = "mooc-badge"
+  "servicio" = "projects/dsc-uniandes-20262/locations/us-central1/services/mooc-badge"
+}
+pubsub = {
+  "disparador_eventarc" = "projects/dsc-uniandes-20262/locations/us-central1/triggers/mooc-badge-477643"
+  "suscripcion_worker" = "mooc-tasks-push"
+  "topic_insignias" = "mooc-badges"
+  "topic_tareas" = "mooc-tasks"
+}
+url_api = "https://mooc-api-mhuknn2hva-uc.a.run.app"
+url_web = "https://mooc-web-mhuknn2hva-uc.a.run.app"
+url_worker = "https://mooc-worker-mhuknn2hva-uc.a.run.app"

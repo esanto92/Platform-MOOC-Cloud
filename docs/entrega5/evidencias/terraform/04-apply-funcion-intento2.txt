@@ -1,0 +1,21 @@
+google_cloudfunctions2_function.insignia: Destroying... [id=projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge]
+google_cloudfunctions2_function.insignia: Still destroying... [id=projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge, 00m10s elapsed]
+google_cloudfunctions2_function.insignia: Destruction complete after 11s
+google_storage_bucket_iam_member.build_lee_fuentes: Destroying... [id=b/dsc-uniandes-20262-mooc-funciones/roles/storage.objectViewer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.build_lee_fuentes: Creating...
+google_storage_bucket_iam_member.build_lee_fuentes: Destruction complete after 5s
+google_project_iam_member.build_lee_fuentes: Creation complete after 9s [id=dsc-uniandes-20262/roles/storage.objectViewer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com/solo-fuentes-de-funciones/Lectura del codigo de la funcion (bucket propio y el de Cloud Functions)/resource.name.startsWith("projects/_/buckets/dsc-uniandes-20262-mooc-funciones") || resource.name.startsWith("projects/_/buckets/gcf-v2-sources-88193133859-us-central1")]
+google_cloudfunctions2_function.insignia: Creating...
+google_cloudfunctions2_function.insignia: Still creating... [00m10s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m20s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m30s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m40s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m50s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [01m00s elapsed]
+
+Error: Error waiting to create function: Error waiting for Creating function: Error code 3, message: Build failed with status: FAILURE and message: the module path in the function's go.mod must contain a dot in the first path element before a slash, e.g. example.com/module, found: mooc-platform. For more details see the logs at https://console.cloud.google.com/cloud-build/builds;region=us-central1/3a97084c-f26f-41c2-830d-c770da4b678f?project=88193133859.
+
+  with google_cloudfunctions2_function.insignia,
+  on funcion.tf line 94, in resource "google_cloudfunctions2_function" "insignia":
+  94: resource "google_cloudfunctions2_function" "insignia" {
+

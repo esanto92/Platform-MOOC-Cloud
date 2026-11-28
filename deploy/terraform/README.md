@@ -47,6 +47,14 @@ Artifact Registry `mooc` y las reglas de firewall. Tampoco gestiona los
    encendida, el repositorio de Artifact Registry `mooc` y las reglas de
    firewall (`./deploy/gcp/provision.sh`, `./deploy/gcp/cloudrun.sh red`).
 
+   **`infra-server` debe estar encendida antes del `apply`**: la API no
+   arranca sin Redis y la revisión nueva falla (el tráfico se queda en la
+   anterior). Si se apagó para ahorrar costos:
+
+   ```bash
+   gcloud compute instances start infra-server --zone=us-central1-a
+   ```
+
 3. **Bucket para el estado de Terraform** (una sola vez). Privado, con acceso
    uniforme y versionado, porque el estado contiene la llave HMAC de la
    función:

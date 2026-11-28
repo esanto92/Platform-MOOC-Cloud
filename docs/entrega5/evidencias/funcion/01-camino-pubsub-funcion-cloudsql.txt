@@ -1,0 +1,11 @@
+# Mensaje publicado en mooc-badges (inscripcion inexistente) y ejecucion de la funcion mooc-badge
+# gcloud pubsub topics publish mooc-badges --message='{"enrollment_id":"00000000-0000-4000-8000-0000000000e5"}' --attribute=task=badge:issue,jobKey=badge:00000000-0000-4000-8000-0000000000e5
+# messageId: 23656559539280692
+
+2026-11-28T20:40:06.599857Z	INFO		200
+2026-11-28T20:40:06.646Z	INFO	Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.	
+2026-11-28T20:40:07.370649Z	INFO	Default STARTUP TCP probe succeeded after 1 attempt for container "worker" on port 8080.	
+2026-11-28T20:40:07.381815Z		2026/11/28 20:40:07 funcion insignia: env=prod instancia=localhost addr=:8080 db_pool=2 redis=redis:6379 bucket=mooc-dsc-uniandes-20262 cdn="" antimalware=stub	
+2026-11-28T20:40:07.409521Z		2026/11/28 20:40:07 database: conectado a postgres (intento 1)	
+2026-11-28T20:40:07.440826Z		2026/11/28 20:40:07 worker: badge:issue fallo: inscripcion 00000000-0000-4000-8000-0000000000e5 no existe: no reintentar	
+2026-11-28T20:40:07.440846Z		2026/11/28 20:40:07 funcion insignia: mensaje 23656559539280692 no se reintenta: inscripcion 00000000-0000-4000-8000-0000000000e5 no existe: no reintentar	

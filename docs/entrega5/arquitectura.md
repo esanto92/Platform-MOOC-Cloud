@@ -234,7 +234,13 @@ Detalles de configuración y acceso:
 ## 7. Evidencias
 
 Las evidencias del despliegue con Terraform y de una insignia procesada
-desde Pub/Sub hasta la función están en [`evidencias/`](evidencias/).
+desde Pub/Sub hasta la función están en [`evidencias/`](evidencias/), con
+el índice y los problemas encontrados durante el despliegue en
+[`evidencias/README.md`](evidencias/README.md).
+
+Estado al 28-11-2026: Terraform gestiona 69 recursos; la función
+`mooc-badge` está `ACTIVE`; `mooc-api` y `mooc-worker` corren la imagen
+`b4e5714` desplegada con Terraform; el `plan` final no muestra diferencias.
 
 ## 8. Archivos fuente
 
