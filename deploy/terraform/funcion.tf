@@ -72,11 +72,21 @@ resource "google_storage_bucket_object" "funcion" {
   source = data.archive_file.funcion.output_path
 }
 
-# La cuenta de construccion solo lee este bucket.
-resource "google_storage_bucket_iam_member" "build_lee_fuentes" {
-  bucket = google_storage_bucket.fuentes.name
-  role   = "roles/storage.objectViewer"
-  member = "serviceAccount:${local.email.build_fun}"
+# La cuenta de construccion solo lee el codigo de la funcion. Cloud Functions
+# copia el zip de este bucket a su propio bucket (gcf-v2-sources-<numero>-
+# <region>), que crea al desplegar la primera funcion: no existe antes y no se
+# le puede dar permiso directamente. Por eso el permiso es de proyecto pero
+# RESTRINGIDO por condicion a esos dos buckets.
+resource "google_project_iam_member" "build_lee_fuentes" {
+  project = var.project_id
+  role    = "roles/storage.objectViewer"
+  member  = "serviceAccount:${local.email.build_fun}"
+
+  condition {
+    title       = "solo-fuentes-de-funciones"
+    description = "Lectura del codigo de la funcion (bucket propio y el de Cloud Functions)"
+    expression  = "resource.name.startsWith(\"projects/_/buckets/${google_storage_bucket.fuentes.name}\") || resource.name.startsWith(\"projects/_/buckets/gcf-v2-sources-${local.numero_proyecto}-${var.region}\")"
+  }
 }
 
 # ------------------------------------------------------------- la funcion
@@ -161,7 +171,7 @@ resource "google_cloudfunctions2_function" "insignia" {
   depends_on = [
     google_project_service.apis,
     google_project_iam_member.rol,
-    google_storage_bucket_iam_member.build_lee_fuentes,
+    google_project_iam_member.build_lee_fuentes,
     google_secret_manager_secret_iam_member.lector,
     google_secret_manager_secret_iam_member.s3_funcion,
     google_secret_manager_secret_version.s3_funcion,

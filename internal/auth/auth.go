@@ -28,7 +28,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"golang.org/x/crypto/bcrypt"
 
-	"mooc-platform/internal/config"
+	"mooc-platform.local/internal/config"
 )
 
 var (

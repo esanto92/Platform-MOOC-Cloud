@@ -21,9 +21,9 @@ import (
 
 	"github.com/hibiken/asynq"
 
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/queuemetrics"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/queuemetrics"
 )
 
 func main() {

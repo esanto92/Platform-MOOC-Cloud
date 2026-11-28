@@ -14,8 +14,8 @@ import (
 
 	"github.com/gabriel-vasile/mimetype"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/queue"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/queue"
 )
 
 // eicarSignature es el patron del archivo de prueba EICAR: un texto inofensivo

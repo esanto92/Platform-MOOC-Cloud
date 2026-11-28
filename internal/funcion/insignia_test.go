@@ -7,7 +7,7 @@ import (
 
 	"github.com/cloudevents/sdk-go/v2/event"
 
-	"mooc-platform/internal/queue"
+	"mooc-platform.local/internal/queue"
 )
 
 // despachadorFalso registra lo que recibe y devuelve el error configurado.

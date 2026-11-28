@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"mooc-platform/internal/queue"
+	"mooc-platform.local/internal/queue"
 )
 
 // HandleSendEmail entrega el correo por SMTP.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"mooc-platform/internal/config"
+	"mooc-platform.local/internal/config"
 )
 
 // NewPublisher construye el Publisher segun cfg.QueueBackend. La API y el

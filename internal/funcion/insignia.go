@@ -27,12 +27,12 @@ import (
 
 	"github.com/cloudevents/sdk-go/v2/event"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/database"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
-	"mooc-platform/internal/tasks"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/database"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
+	"mooc-platform.local/internal/tasks"
 )
 
 // MessagePublishedData es el cuerpo del CloudEvent que Eventarc entrega para

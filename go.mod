@@ -1,4 +1,4 @@
-module mooc-platform
+module mooc-platform.local
 
 go 1.24
 

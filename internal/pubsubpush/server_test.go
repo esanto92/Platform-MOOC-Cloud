@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/tasks"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/tasks"
 )
 
 // nuevoServidor crea un Server con la validacion OIDC desactivada (audience

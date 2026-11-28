@@ -33,12 +33,12 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/mailer"
-	"mooc-platform/internal/metrics"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/mailer"
+	"mooc-platform.local/internal/metrics"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
 )
 
 // tracer emite los spans de los trabajos del worker. Cada job es la raiz de su

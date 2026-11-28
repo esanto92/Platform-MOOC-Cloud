@@ -8,7 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/metrics"
+	"mooc-platform.local/internal/metrics"
 )
 
 // rateLimit implementa una ventana fija por minuto en Redis.

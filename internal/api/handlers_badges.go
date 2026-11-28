@@ -8,7 +8,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/audit"
+	"mooc-platform.local/internal/audit"
 )
 
 // =====================================================================
@@ -93,13 +93,13 @@ func (s *Server) handleVerifyBadge(c *gin.Context) {
 	}
 
 	body := gin.H{
-		"valid":        !revoked.Valid,
-		"recipient":    fullName,
-		"course":       courseTitle,
-		"course_slug":  courseSlug,
-		"issued_by":    teacher,
-		"issued_at":    issued,
-		"public_code":  c.Param("code"),
+		"valid":       !revoked.Valid,
+		"recipient":   fullName,
+		"course":      courseTitle,
+		"course_slug": courseSlug,
+		"issued_by":   teacher,
+		"issued_at":   issued,
+		"public_code": c.Param("code"),
 	}
 	if revoked.Valid {
 		body["revoked_at"] = revoked.Time

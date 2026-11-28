@@ -347,7 +347,7 @@ la insignia, y solo la primera vez (`NewlyApproved`).
 
 | Archivo | Que hace |
 |---|---|
-| `go.mod` | Modulo `mooc-platform`, Go 1.24 y las ocho dependencias. `go.sum` lo genera `make deps`. |
+| `go.mod` | Modulo `mooc-platform.local` (el buildpack de Cloud Functions exige un punto en la ruta; Entrega 5), Go 1.24 y las ocho dependencias. `go.sum` lo genera `make deps`. |
 | `docker-compose.yml` | Los ocho servicios: api, worker, postgres, redis, minio, mailpit, prometheus, grafana. Con `healthcheck` y `depends_on: condition: service_healthy` para que la API no arranque antes que sus dependencias. |
 | `Dockerfile.api` | Build en dos etapas. La imagen final es Alpine con solo el binario, sin compilador ni codigo fuente. Corre como usuario sin privilegios (uid 10001). |
 | `Dockerfile.worker` | Igual, pero **con ffmpeg instalado**. Es la unica diferencia real entre las dos imagenes y explica por que son dos y no una. |

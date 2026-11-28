@@ -11,8 +11,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"mooc-platform/internal/auth"
-	"mooc-platform/internal/metrics"
+	"mooc-platform.local/internal/auth"
+	"mooc-platform.local/internal/metrics"
 )
 
 const (

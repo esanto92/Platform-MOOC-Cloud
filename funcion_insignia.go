@@ -13,7 +13,7 @@ package moocplatform
 import (
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 
-	"mooc-platform/internal/funcion"
+	"mooc-platform.local/internal/funcion"
 )
 
 func init() {

@@ -129,7 +129,9 @@ resource "google_cloud_run_v2_service" "servicio" {
     timeout                          = each.value.recursos.timeout
     max_instance_request_concurrency = each.value.recursos.concurrencia
 
+    # Las etiquetas por defecto del proveedor no llegan a la plantilla.
     labels = {
+      app     = "mooc"
       rol     = each.key
       version = each.value.version
     }

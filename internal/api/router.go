@@ -23,11 +23,11 @@ import (
 	"github.com/redis/go-redis/v9"
 	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/auth"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/auth"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
 )
 
 type Server struct {

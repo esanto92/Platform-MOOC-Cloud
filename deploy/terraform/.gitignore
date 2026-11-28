@@ -16,3 +16,6 @@ backend.hcl
 .build/
 
 # .terraform.lock.hcl SI se versiona: fija las versiones de los proveedores.
+
+# Salidas de plan/apply: las evidencias curadas van en docs/entrega5/evidencias.
+*.txt

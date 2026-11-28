@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/badge"
-	"mooc-platform/internal/metrics"
-	"mooc-platform/internal/queue"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/badge"
+	"mooc-platform.local/internal/metrics"
+	"mooc-platform.local/internal/queue"
 )
 
 // HandleIssueBadge emite la insignia de una inscripcion aprobada.

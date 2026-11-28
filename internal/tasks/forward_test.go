@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/queue"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/queue"
 )
 
 // publicadorFalso cumple queue.Publisher y registra las insignias publicadas.
