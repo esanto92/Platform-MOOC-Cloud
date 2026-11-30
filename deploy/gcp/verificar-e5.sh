@@ -104,7 +104,7 @@ login() {
 
 paso_aprobar() {
   local stamp admin_pass admin prof_email prof est_email est curso slug version modulo unidad
-  local quiz inscripcion outline texto quiz_est intento q o
+  local quiz inscripcion outline texto quiz_est intento q o resultado
   API="$(url_api)/api/v1"
   stamp="$(date +%s)"
 
@@ -133,7 +133,7 @@ paso_aprobar() {
   quiz="$(json_post "$API/units/$unidad/resources" "$prof" '{"type":"quiz","title":"Quiz","required":true}' | jq -r .quiz_id)"
   json_post "$API/quizzes/$quiz/questions" "$prof" \
     '{"prompt":"Que activa la funcion de insignias?","options":[{"text":"Un mensaje de Pub/Sub","is_correct":true},{"text":"Un cron","is_correct":false}]}' >/dev/null
-  json_post "$API/versions/$version/publish" "$prof" '{}' | jq -c '{status,version_number}'
+  json_post "$API/versions/$version/publish" "$prof" '{}' | jq -c '{message,version_id}'
   echo "curso: $slug"
 
   say "4. El estudiante se inscribe, completa la lectura y aprueba el quiz"
@@ -141,16 +141,24 @@ paso_aprobar() {
   outline="$(curl -sS "$API/enrollments/$inscripcion/outline" -H "Authorization: Bearer $est")"
   texto="$(echo "$outline" | jq -r '.modules[0].units[0].resources[] | select(.type=="rich_text") | .stable_id')"
   quiz_est="$(echo "$outline" | jq -r '.modules[0].units[0].resources[] | select(.type=="quiz") | .quiz_id')"
-  for ev in open complete; do
+  # Una lectura exige 15 s de permanencia (progress.MinDwellSeconds): el
+  # latido con delta_secs acredita ese tiempo antes del 'complete'.
+  for ev in open heartbeat complete; do
     json_post "$API/progress/events" "$est" \
-      "{\"enrollment_id\":\"$inscripcion\",\"resource_stable_id\":\"$texto\",\"event_type\":\"$ev\"}" >/dev/null
+      "{\"enrollment_id\":\"$inscripcion\",\"resource_stable_id\":\"$texto\",\"event_type\":\"$ev\",\"delta_secs\":30}" >/dev/null
   done
   intento="$(json_post "$API/quizzes/$quiz_est/attempts" "$est" '{}')"
   q="$(echo "$intento" | jq -r '.questions[0].stable_id')"
   o="$(echo "$intento" | jq -r '.questions[0].options[] | select(.text=="Un mensaje de Pub/Sub") | .stable_id')"
-  curl -sS -X POST "$API/attempts/$(echo "$intento" | jq -r .id)/submit" \
+  resultado="$(curl -sS -X POST "$API/attempts/$(echo "$intento" | jq -r .id)/submit" \
     -H "Authorization: Bearer $est" -H 'Content-Type: application/json' -H "Idempotency-Key: e5-$stamp" \
-    -d "{\"answers\":{\"$q\":[\"$o\"]}}" | jq -c '{score,passed,progress}'
+    -d "{\"answers\":{\"$q\":[\"$o\"]}}")"
+  echo "$resultado" | jq -c '{score,passed,progress}'
+  # Sin aprobacion la API no publica badge:issue: no tiene sentido esperar a la funcion.
+  if [ "$(echo "$resultado" | jq -r '.progress.state')" != "approved" ]; then
+    echo "La inscripcion $inscripcion no quedo aprobada; la API no publico badge:issue." >&2
+    exit 1
+  fi
   echo "inscripcion aprobada: $inscripcion"
   echo "(la API publico badge:issue en $TOPIC; la ejecuta la Cloud Function)"
 

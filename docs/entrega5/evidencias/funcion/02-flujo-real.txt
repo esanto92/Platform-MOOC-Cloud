@@ -1,0 +1,31 @@
+# Flujo real: un estudiante aprueba un curso en la API desplegada en Cloud Run,
+# la API publica badge:issue en mooc-badges y la Cloud Function mooc-badge
+# emite la insignia (el worker ya no la procesa).
+# Comando: PROJECT=dsc-uniandes-20262 ./deploy/gcp/verificar-e5.sh aprobar
+# Fecha: 2026-11-30 (UTC). La URL prefirmada de la imagen se redacto
+# (id de la llave HMAC y firma); expira a los 15 minutos de todos modos.
+
+$ ./deploy/gcp/verificar-e5.sh aprobar
+
+== 1. Login del administrador (https://mooc-api-mhuknn2hva-uc.a.run.app/api/v1)
+
+== 2. El administrador crea un profesor y un estudiante (quedan verificados)
+{"id":"1a1f0596-7be6-419c-a868-74c377454f4d","email":"profe-e5-1796002006@mooc.local","role":"teacher"}
+{"id":"9a845c5b-fa66-464c-bbd2-bccb6949be13","email":"estudiante-e5-1796002006@mooc.local","role":"student"}
+
+== 3. El profesor arma y publica un curso con un quiz
+{"message":"Version publicada.","version_id":"0eabdbd1-e1c9-4cb4-b248-12c6d29ec0a9"}
+curso: serverless-1796002006
+
+== 4. El estudiante se inscribe, completa la lectura y aprueba el quiz
+{"score":100,"passed":true,"progress":{"progress_pct":100,"state":"approved","required_total":2,"required_done":2,"quizzes_required":1,"quizzes_passed":1,"newly_approved":true}}
+inscripcion aprobada: dccdc668-2f80-4228-87e3-027c6ac4b2a2
+(la API publico badge:issue en mooc-badges; la ejecuta la Cloud Function)
+
+== 5. Esperando 25s a que la funcion emita la insignia
+2026-11-30T01:27:06.218607Z     2026/11/30 01:27:06 funcion insignia: mensaje 23522759488352481 procesado (jobKey=badge:dccdc668-2f80-4228-87e3-027c6ac4b2a2)
+2026-11-30T01:27:06.218519Z     2026/11/30 01:27:06 insignia: inscripcion=dccdc668-2f80-4228-87e3-027c6ac4b2a2 resultado=issued badge=de8c6911-da62-411c-b47a-bd403d81c463 codigo=xl4tpqi7xxlb4z6cfgo7k3oa imagen=badges/xl4tpqi7xxlb4z6cfgo7k3oa.svg
+
+== 6. Resultado visto por el estudiante y verificacion publica
+[{"course_slug":"serverless-1796002006","course_title":"Serverless 1796002006","id":"de8c6911-da62-411c-b47a-bd403d81c463","image_url":"https://mooc-dsc-uniandes-20262.storage.googleapis.com/badges/xl4tpqi7xxlb4z6cfgo7k3oa.svg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=[REDACTADO]&X-Amz-Date=20261130T012733Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=[REDACTADO]","issued_at":"2026-11-30T01:27:05.936925Z","public_code":"xl4tpqi7xxlb4z6cfgo7k3oa","revoked_at":null,"verify_url":"https://mooc-api-88193133859.us-central1.run.app/api/v1/public/badges/xl4tpqi7xxlb4z6cfgo7k3oa"}]
+{"course":"Serverless 1796002006","course_slug":"serverless-1796002006","issued_at":"2026-11-30T01:27:05.936925Z","issued_by":"Profesora Entrega 5","public_code":"xl4tpqi7xxlb4z6cfgo7k3oa","recipient":"Estudiante Entrega 5","valid":true}
