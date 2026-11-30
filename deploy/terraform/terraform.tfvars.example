@@ -1,0 +1,26 @@
+# Copiar a terraform.tfvars (no se versiona) y ajustar al entorno.
+# Ningun valor de este archivo es un secreto: los secretos viven en Secret
+# Manager y Terraform solo los referencia por nombre.
+
+project_id    = "dsc-uniandes-20262"
+region        = "us-central1"
+bucket_medios = "mooc-dsc-uniandes-20262"
+
+# Etiquetas de imagen publicadas con ./deploy/gcp/build.sh (sha corto del commit).
+version_api    = "abc1234"
+version_web    = "abc1234"
+version_worker = "abc1234"
+
+# IP privada de infra-server (Redis y Mailpit).
+infra_ip = "10.20.4.10"
+
+# Id de acceso (publico) de la llave HMAC de cada servicio. Se listan con:
+#   gcloud storage hmac list --format="value(accessId,serviceAccountEmail)"
+s3_access_key_api    = "GOOG1E..."
+s3_access_key_worker = "GOOG1E..."
+
+# Opcionales (tienen valor por defecto en variables.tf):
+# max_instancias = 3
+# api    = { min_instancias = 1, cpu = "1", memoria = "512Mi", concurrencia = 80, timeout = "60s" }
+# funcion = { runtime = "go124", memoria = "256Mi", timeout = 60, min_instancias = 0 }
+# proteccion_borrado = true

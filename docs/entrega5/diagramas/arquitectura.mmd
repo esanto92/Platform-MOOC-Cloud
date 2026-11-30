@@ -1,0 +1,22 @@
+%% Entrega 5: Cloud Run + Pub/Sub + Cloud Function de insignias, gestionado con Terraform
+flowchart LR
+    nav([Navegador]) -->|HTTPS| web[Cloud Run<br/>mooc-web]
+    web -->|HTTPS| api[Cloud Run<br/>mooc-api]
+
+    api -->|publica scan / transcode / email| t1[[Pub/Sub<br/>mooc-tasks]]
+    api -->|publica badge:issue| t2[[Pub/Sub<br/>mooc-badges]]
+
+    t1 -->|push OIDC<br/>mooc-tasks-push| worker[Cloud Run<br/>mooc-worker]
+    t2 --> eva{{Eventarc<br/>trigger}}
+    eva -->|CloudEvent<br/>identidad mooc-badge-trigger| fn[Cloud Function 2.a gen.<br/>mooc-badge]
+
+    fn -->|badges, processed_jobs, audit_log| sql[(Cloud SQL<br/>mooc-pg)]
+    fn -->|badges/codigo.svg| gcs[(Cloud Storage)]
+    fn -->|correo de felicitacion| t1
+
+    worker -. reenvia insignias viejas .-> t2
+    worker --> sql
+    worker --> gcs
+    api --> sql
+
+    tf[/Terraform/] -. gestiona .-> web & api & worker & t1 & t2 & fn

@@ -1,0 +1,27 @@
+Acquiring state lock. This may take a few moments...
+google_cloud_run_v2_service.servicio["worker"]: Modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloud_run_v2_service.servicio["api"]: Modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m10s elapsed]
+google_cloud_run_v2_service.servicio["worker"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker, 00m10s elapsed]
+google_cloud_run_v2_service.servicio["worker"]: Modifications complete after 11s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloud_run_v2_service.servicio["api"]: Modifications complete after 12s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+
+Apply complete! Resources: 0 added, 2 changed, 0 destroyed.
+
+Outputs:
+
+funcion = {
+  "codigo" = "insignia-5abccad75ee9d3ee6169339b99059a59.zip"
+  "estado" = "ACTIVE"
+  "nombre" = "mooc-badge"
+  "servicio" = "projects/dsc-uniandes-20262/locations/us-central1/services/mooc-badge"
+}
+pubsub = {
+  "disparador_eventarc" = "projects/dsc-uniandes-20262/locations/us-central1/triggers/mooc-badge-477643"
+  "suscripcion_worker" = "mooc-tasks-push"
+  "topic_insignias" = "mooc-badges"
+  "topic_tareas" = "mooc-tasks"
+}
+url_api = "https://mooc-api-mhuknn2hva-uc.a.run.app"
+url_web = "https://mooc-web-mhuknn2hva-uc.a.run.app"
+url_worker = "https://mooc-worker-mhuknn2hva-uc.a.run.app"

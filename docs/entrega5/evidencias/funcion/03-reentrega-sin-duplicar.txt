@@ -1,0 +1,23 @@
+# Reentrega del MISMO mensaje: Pub/Sub entrega al menos una vez, asi que la
+# funcion debe tolerar un duplicado sin crear otra insignia.
+# Comando: PROJECT=dsc-uniandes-20262 ./deploy/gcp/verificar-e5.sh duplicar <inscripcion>
+# Fecha: 2026-11-30 (UTC). La inscripcion se aprobo con 'aprobar' a las 04:34:31
+# (mensaje 23531298514809560, resultado=issued); la reentrega es el mensaje
+# 23660954991887327, 41 s despues.
+#
+# Lectura: la segunda entrega se confirma (procesado) pero NO produce una linea
+# 'insignia: ... resultado=issued'; processed_jobs ya tenia badge:<inscripcion>
+# y se ignora. El prefijo 'worker:' de esa linea viene del codigo de
+# idempotencia compartido con el worker; los logs son del servicio mooc-badge,
+# es decir, de la Cloud Function.
+
+$ ./deploy/gcp/verificar-e5.sh duplicar d1751d43-9bbd-483e-bfcd-4a8ecaf757c9
+
+== Republicando el MISMO mensaje (simula una reentrega de Pub/Sub)
+messageId: 23660954991887327
+2026-11-30T04:35:12.798355Z     2026/11/30 04:35:12 funcion insignia: mensaje 23660954991887327 procesado (jobKey=badge:d1751d43-9bbd-483e-bfcd-4a8ecaf757c9)
+2026-11-30T04:34:31.694456Z     2026/11/30 04:34:31 funcion insignia: mensaje 23531298514809560 procesado (jobKey=badge:d1751d43-9bbd-483e-bfcd-4a8ecaf757c9)
+2026-11-30T04:34:31.694408Z     2026/11/30 04:34:31 insignia: inscripcion=d1751d43-9bbd-483e-bfcd-4a8ecaf757c9 resultado=issued badge=0794672e-f4cf-4670-a6ab-56777a491ee1 codigo=jjgxapkoz4fxmvak77w7fdnn imagen=badges/jjgxapkoz4fxmvak77w7fdnn.svg
+
+Esperado: la segunda entrega no crea otra insignia ('ya fue procesado').
+2026-11-30T04:35:12.798326Z     2026/11/30 04:35:12 worker: badge:issue ya fue procesado (badge:d1751d43-9bbd-483e-bfcd-4a8ecaf757c9); se ignora la reentrega

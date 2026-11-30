@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/config"
+	"mooc-platform.local/internal/config"
 )
 
 // El balanceador HTTPS externo de Google conecta desde sus rangos

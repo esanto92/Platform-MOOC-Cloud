@@ -1,0 +1,257 @@
+Acquiring state lock. This may take a few moments...
+data.archive_file.funcion: Reading...
+data.archive_file.funcion: Read complete after 0s [id=21ef22c431c38532080bb4faf658e38e832b7441]
+data.google_project.this: Reading...
+google_project_service.apis["cloudbuild.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/cloudbuild.googleapis.com]
+google_project_service.apis["pubsub.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/pubsub.googleapis.com]
+google_project_service.apis["cloudfunctions.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/cloudfunctions.googleapis.com]
+google_project_service.apis["secretmanager.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/secretmanager.googleapis.com]
+google_project_service.apis["artifactregistry.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/artifactregistry.googleapis.com]
+google_project_service.apis["run.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/run.googleapis.com]
+google_project_service.apis["iam.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/iam.googleapis.com]
+google_project_service.apis["eventarc.googleapis.com"]: Refreshing state... [id=dsc-uniandes-20262/eventarc.googleapis.com]
+data.google_project.this: Read complete after 2s [id=projects/dsc-uniandes-20262]
+google_pubsub_topic.tareas: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-tasks]
+google_service_account.sa["worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["disparo"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["api"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["push"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["build_fun"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s3_funcion: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-badge]
+google_service_account.sa["web"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic.insignias: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-badges]
+google_storage_bucket.fuentes: Refreshing state... [id=dsc-uniandes-20262-mooc-funciones]
+google_service_account.sa["funcion"]: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s["mooc-run-admin-password"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password]
+google_secret_manager_secret.s["mooc-run-redis-password"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password]
+google_secret_manager_secret.s["mooc-run-s3-secret-api"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api]
+google_secret_manager_secret.s["mooc-run-s3-secret-worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker]
+google_secret_manager_secret.s["mooc-run-database-url"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url]
+google_storage_bucket_object.funcion: Refreshing state... [id=dsc-uniandes-20262-mooc-funciones-insignia-e71099fc7826f775f7a54d75aa237c8c.zip]
+google_service_account_iam_member.pubsub_firma_push: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:service-88193133859@gcp-sa-pubsub.iam.gserviceaccount.com]
+google_service_account_iam_member.pubsub_firma_disparo: Refreshing state... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:service-88193133859@gcp-sa-pubsub.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.s3_funcion: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-badge/roles/secretmanager.secretAccessor/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.funcion_insignias: Refreshing state... [id=b/mooc-dsc-uniandes-20262/roles/storage.objectUser/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com/solo-insignias/La funcion de insignias solo escribe bajo badges//resource.name.startsWith("projects/_/buckets/mooc-dsc-uniandes-20262/objects/badges/")]
+google_storage_bucket_iam_member.medios["api-lector-bucket"]: Refreshing state... [id=b/mooc-dsc-uniandes-20262/roles/storage.legacyBucketReader/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["api-crear"]: Refreshing state... [id=b/mooc-dsc-uniandes-20262/roles/storage.objectCreator/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["worker-objetos"]: Refreshing state... [id=b/mooc-dsc-uniandes-20262/roles/storage.objectUser/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["tareas/worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["api-leer"]: Refreshing state... [id=b/mooc-dsc-uniandes-20262/roles/storage.objectViewer/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["insignias/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-badges/roles/pubsub.publisher/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["insignias/worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-badges/roles/pubsub.publisher/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["tareas/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.build_lee_fuentes: Refreshing state... [id=dsc-uniandes-20262/roles/storage.objectViewer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com/solo-fuentes-de-funciones/Lectura del codigo de la funcion (bucket propio y el de Cloud Functions)/resource.name.startsWith("projects/_/buckets/dsc-uniandes-20262-mooc-funciones") || resource.name.startsWith("projects/_/buckets/gcf-v2-sources-88193133859-us-central1")]
+google_pubsub_topic_iam_member.publicador["tareas/funcion"]: Refreshing state... [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-admin-password/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/funcion"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-api/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-worker/worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/api"]: Refreshing state... [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["web-logs"]: Refreshing state... [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["web-metricas"]: Refreshing state... [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["worker-metricas"]: Refreshing state... [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["build-logs"]: Refreshing state... [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["api-logs"]: Refreshing state... [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["api-metricas"]: Refreshing state... [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["build-imagenes"]: Refreshing state... [id=dsc-uniandes-20262/roles/artifactregistry.writer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["funcion-logs"]: Refreshing state... [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["worker-logs"]: Refreshing state... [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_hmac_key.funcion: Refreshing state... [id=projects/dsc-uniandes-20262/hmacKeys/GOOG1E…(id de acceso HMAC, omitido)]
+google_secret_manager_secret_version.s3_funcion: Refreshing state... [id=projects/88193133859/secrets/mooc-run-s3-secret-badge/versions/1]
+google_cloud_run_v2_service.servicio["web"]: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web]
+google_cloud_run_v2_service.servicio["api"]: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+google_cloud_run_v2_service.servicio["worker"]: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloudfunctions2_function.insignia: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge]
+google_cloud_run_v2_service_iam_member.push_invoca_worker: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker/roles/run.invoker/serviceAccount:mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_cloud_run_v2_service_iam_member.publico["web"]: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web/roles/run.invoker/allUsers]
+google_cloud_run_v2_service_iam_member.publico["api"]: Refreshing state... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api/roles/run.invoker/allUsers]
+google_pubsub_subscription.tareas_push: Refreshing state... [id=projects/dsc-uniandes-20262/subscriptions/mooc-tasks-push]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # google_cloudfunctions2_function.insignia has changed
+  ~ resource "google_cloudfunctions2_function" "insignia" {
+        id               = "projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge"
+        name             = "mooc-badge"
+      + state            = "FAILED"
+        # (6 unchanged attributes hidden)
+
+      - event_trigger {
+            # (6 unchanged attributes hidden)
+        }
+
+      - service_config {
+            # (17 unchanged attributes hidden)
+
+            # (3 unchanged blocks hidden)
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # google_cloud_run_v2_service_iam_member.disparo_invoca_funcion will be created
+  + resource "google_cloud_run_v2_service_iam_member" "disparo_invoca_funcion" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "us-central1"
+      + member   = "serviceAccount:mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com"
+      + name     = (known after apply)
+      + project  = (known after apply)
+      + role     = "roles/run.invoker"
+    }
+
+  # google_cloudfunctions2_function.insignia is tainted, so must be replaced
+-/+ resource "google_cloudfunctions2_function" "insignia" {
+      ~ environment      = "GEN_2" -> (known after apply)
+      ~ id               = "projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge" -> (known after apply)
+      - labels           = {} -> null
+        name             = "mooc-badge"
+      ~ state            = "FAILED" -> (known after apply)
+      ~ update_time      = "2026-11-28T20:02:38.256730188Z" -> (known after apply)
+      ~ url              = "https://us-central1-dsc-uniandes-20262.cloudfunctions.net/mooc-badge" -> (known after apply)
+        # (7 unchanged attributes hidden)
+
+      ~ build_config {
+          ~ build                 = "projects/88193133859/locations/us-central1/builds/3a97084c-f26f-41c2-830d-c770da4b678f" -> (known after apply)
+          ~ docker_repository     = "projects/dsc-uniandes-20262/locations/us-central1/repositories/gcf-artifacts" -> (known after apply)
+          ~ environment_variables = {} -> (known after apply)
+            # (4 unchanged attributes hidden)
+
+          ~ automatic_update_policy (known after apply)
+          - automatic_update_policy {}
+
+          ~ source {
+              ~ storage_source {
+                  ~ generation = 1795896102279661 -> (known after apply)
+                  ~ object     = "insignia-e71099fc7826f775f7a54d75aa237c8c.zip" -> "insignia-5abccad75ee9d3ee6169339b99059a59.zip"
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      + event_trigger {
+          + event_type            = "google.cloud.pubsub.topic.v1.messagePublished"
+          + pubsub_topic          = "projects/dsc-uniandes-20262/topics/mooc-badges"
+          + retry_policy          = "RETRY_POLICY_RETRY"
+          + service_account_email = "mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com"
+          + trigger               = (known after apply)
+          + trigger_region        = "us-central1"
+        }
+
+      + service_config {
+          + all_traffic_on_latest_revision   = true
+          + available_cpu                    = (known after apply)
+          + available_memory                 = "256Mi"
+          + direct_vpc_egress                = "VPC_EGRESS_PRIVATE_RANGES_ONLY"
+          + environment_variables            = {
+              + "APP_ENV"            = "prod"
+              + "DB_MAX_IDLE_CONNS"  = "1"
+              + "DB_MAX_OPEN_CONNS"  = "2"
+              + "PUBLIC_BASE_URL"    = "https://mooc-api-88193133859.us-central1.run.app"
+              + "PUBSUB_PROJECT"     = "dsc-uniandes-20262"
+              + "PUBSUB_TOPIC"       = "mooc-tasks"
+              + "QUEUE_BACKEND"      = "pubsub"
+              + "S3_ACCESS_KEY"      = "GOOG1E…(id de acceso HMAC, omitido)"
+              + "S3_BUCKET"          = "mooc-dsc-uniandes-20262"
+              + "S3_ENDPOINT"        = "storage.googleapis.com"
+              + "S3_PUBLIC_ENDPOINT" = "storage.googleapis.com"
+              + "S3_REGION"          = "auto"
+              + "S3_USE_SSL"         = "true"
+            }
+          + gcf_uri                          = (known after apply)
+          + ingress_settings                 = "ALLOW_INTERNAL_ONLY"
+          + max_instance_count               = 3
+          + max_instance_request_concurrency = 1
+          + min_instance_count               = 0
+          + service                          = (known after apply)
+          + service_account_email            = "mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com"
+          + timeout_seconds                  = 60
+          + uri                              = (known after apply)
+
+          + direct_vpc_network_interface {
+              + network    = "mooc-vpc"
+              + subnetwork = "mooc-run"
+              + tags       = [
+                  + "mooc-badge",
+                ]
+            }
+
+          + secret_environment_variables {
+              + key        = "DATABASE_URL"
+              + project_id = "dsc-uniandes-20262"
+              + secret     = "mooc-run-database-url"
+              + version    = "latest"
+            }
+          + secret_environment_variables {
+              + key        = "S3_SECRET_KEY"
+              + project_id = "dsc-uniandes-20262"
+              + secret     = "mooc-run-s3-secret-badge"
+              + version    = "latest"
+            }
+        }
+    }
+
+  # google_storage_bucket_object.funcion must be replaced
+-/+ resource "google_storage_bucket_object" "funcion" {
+      + content             = (sensitive value)
+      ~ content_type        = "application/zip" -> (known after apply)
+      ~ crc32c              = "WQq6AA==" -> (known after apply)
+      - detect_md5hash      = "5xCZ/Hgm93X3pU11qiN8jA==" -> null
+      - event_based_hold    = false -> null
+      ~ generation          = 1795895686975434 -> (known after apply)
+      ~ id                  = "dsc-uniandes-20262-mooc-funciones-insignia-e71099fc7826f775f7a54d75aa237c8c.zip" -> (known after apply)
+      + kms_key_name        = (known after apply)
+      ~ md5hash             = "5xCZ/Hgm93X3pU11qiN8jA==" -> (known after apply)
+      ~ md5hexhash          = "e71099fc7826f775f7a54d75aa237c8c" -> (known after apply)
+      ~ media_link          = "https://storage.googleapis.com/download/storage/v1/b/dsc-uniandes-20262-mooc-funciones/o/insignia-e71099fc7826f775f7a54d75aa237c8c.zip?generation=1795895686975434&alt=media" -> (known after apply)
+      - metadata            = {} -> null
+      ~ name                = "insignia-e71099fc7826f775f7a54d75aa237c8c.zip" -> "insignia-5abccad75ee9d3ee6169339b99059a59.zip" # forces replacement
+      ~ output_name         = "insignia-e71099fc7826f775f7a54d75aa237c8c.zip" -> (known after apply)
+      ~ self_link           = "https://www.googleapis.com/storage/v1/b/dsc-uniandes-20262-mooc-funciones/o/insignia-e71099fc7826f775f7a54d75aa237c8c.zip" -> (known after apply)
+      ~ storage_class       = "STANDARD" -> (known after apply)
+      - temporary_hold      = false -> null
+        # (8 unchanged attributes hidden)
+    }
+
+Plan: 3 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  + funcion    = {
+      + codigo   = "insignia-5abccad75ee9d3ee6169339b99059a59.zip"
+      + estado   = (known after apply)
+      + nombre   = "mooc-badge"
+      + servicio = (known after apply)
+    }
+  + pubsub     = {
+      + disparador_eventarc = (known after apply)
+      + suscripcion_worker  = "mooc-tasks-push"
+      + topic_insignias     = "mooc-badges"
+      + topic_tareas        = "mooc-tasks"
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

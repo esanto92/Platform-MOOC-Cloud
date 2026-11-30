@@ -25,28 +25,43 @@ import (
 )
 
 // PubSubPublisher publica trabajos en un topic de Cloud Pub/Sub.
+//
+// Entrega 5: la emision de insignias tiene su propio topic (badgeTopic), que
+// consume la Cloud Function mooc-badge. Si no se configura, badgeTopic es el
+// mismo topic de tareas y todo sigue como en la Entrega 4.
 type PubSubPublisher struct {
-	client *pubsub.Client
-	topic  *pubsub.Topic
+	client     *pubsub.Client
+	topic      *pubsub.Topic
+	badgeTopic *pubsub.Topic
 }
 
 // Verifica en tiempo de compilacion que cumple el contrato.
 var _ Publisher = (*PubSubPublisher)(nil)
 
-// NewPubSubPublisher abre el cliente y referencia el topic. No crea el topic:
-// lo provisiona el script de despliegue (deploy/gcp/cloudrun.sh pubsub). Las
-// credenciales salen del entorno de Cloud Run (Application Default
-// Credentials, la cuenta de servicio del servicio mooc-api).
-func NewPubSubPublisher(ctx context.Context, projectID, topicID string) (*PubSubPublisher, error) {
+// NewPubSubPublisher abre el cliente y referencia los topics. No los crea:
+// los provisiona Terraform (deploy/terraform). Las credenciales salen del
+// entorno de Cloud Run (Application Default Credentials, la cuenta de
+// servicio del servicio). badgeTopicID vacio = las insignias van al topic de
+// tareas.
+func NewPubSubPublisher(ctx context.Context, projectID, topicID, badgeTopicID string) (*PubSubPublisher, error) {
 	client, err := pubsub.NewClient(ctx, projectID)
 	if err != nil {
 		return nil, fmt.Errorf("cliente pubsub: %w", err)
 	}
-	return &PubSubPublisher{client: client, topic: client.Topic(topicID)}, nil
+	p := &PubSubPublisher{client: client, topic: client.Topic(topicID)}
+	p.badgeTopic = p.topic
+	if badgeTopicID != "" && badgeTopicID != topicID {
+		p.badgeTopic = client.Topic(badgeTopicID)
+	}
+	return p, nil
 }
 
 func (p *PubSubPublisher) Close() error {
-	p.topic.Stop() // vacia los mensajes en vuelo antes de cerrar
+	// Vacia los mensajes en vuelo antes de cerrar.
+	p.topic.Stop()
+	if p.badgeTopic != p.topic {
+		p.badgeTopic.Stop()
+	}
 	return p.client.Close()
 }
 
@@ -54,7 +69,7 @@ func (p *PubSubPublisher) Close() error {
 // Espera la confirmacion del servidor (Get) para devolver un error real si la
 // publicacion falla: la API trata ese error como fallo de encolado, igual que
 // con asynq.
-func (p *PubSubPublisher) publish(taskType, jobKey string, payload any) error {
+func (p *PubSubPublisher) publish(topic *pubsub.Topic, taskType, jobKey string, payload any) error {
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return fmt.Errorf("serializar payload: %w", err)
@@ -68,7 +83,7 @@ func (p *PubSubPublisher) publish(taskType, jobKey string, payload any) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	res := p.topic.Publish(ctx, &pubsub.Message{Data: body, Attributes: attrs})
+	res := topic.Publish(ctx, &pubsub.Message{Data: body, Attributes: attrs})
 	if _, err := res.Get(ctx); err != nil {
 		return fmt.Errorf("publicar %s: %w", taskType, err)
 	}
@@ -80,17 +95,17 @@ func (p *PubSubPublisher) publish(taskType, jobKey string, payload any) error {
 // reintentos y el backoff los gobierna la suscripcion, no el publicador.
 
 func (p *PubSubPublisher) EnqueueEmail(to, subject, body string) error {
-	return p.publish(TaskSendEmail, "", EmailPayload{To: to, Subject: subject, Body: body})
+	return p.publish(p.topic, TaskSendEmail, "", EmailPayload{To: to, Subject: subject, Body: body})
 }
 
 func (p *PubSubPublisher) EnqueueScan(assetID string, _ int) error {
-	return p.publish(TaskScanAsset, "scan:"+assetID, AssetPayload{AssetID: assetID})
+	return p.publish(p.topic, TaskScanAsset, "scan:"+assetID, AssetPayload{AssetID: assetID})
 }
 
 func (p *PubSubPublisher) EnqueueTranscode(assetID string, _ int) error {
-	return p.publish(TaskTranscodeHLS, "hls:"+assetID, AssetPayload{AssetID: assetID})
+	return p.publish(p.topic, TaskTranscodeHLS, "hls:"+assetID, AssetPayload{AssetID: assetID})
 }
 
 func (p *PubSubPublisher) EnqueueBadge(enrollmentID string, _ int) error {
-	return p.publish(TaskIssueBadge, "badge:"+enrollmentID, BadgePayload{EnrollmentID: enrollmentID})
+	return p.publish(p.badgeTopic, TaskIssueBadge, "badge:"+enrollmentID, BadgePayload{EnrollmentID: enrollmentID})
 }

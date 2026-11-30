@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/auth"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/auth"
 )
 
 // =====================================================================
@@ -262,8 +262,8 @@ func (s *Server) handleListSessions(c *gin.Context) {
 	out := []gin.H{}
 	for rows.Next() {
 		var (
-			sid, ua, ip                     string
-			created, lastSeen, expires      time.Time
+			sid, ua, ip                string
+			created, lastSeen, expires time.Time
 		)
 		if err := rows.Scan(&sid, &ua, &ip, &created, &lastSeen, &expires); err != nil {
 			internalError(c, err)

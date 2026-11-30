@@ -1,0 +1,34 @@
+
+== Cloud Function mooc-badge
+buildConfig:
+  entryPoint: EmitirInsignia
+  runtime: go124
+environment: GEN_2
+eventTrigger:
+  eventType: google.cloud.pubsub.topic.v1.messagePublished
+  pubsubTopic: projects/dsc-uniandes-20262/topics/mooc-badges
+  retryPolicy: RETRY_POLICY_RETRY
+  serviceAccountEmail: mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com
+  trigger: projects/dsc-uniandes-20262/locations/us-central1/triggers/mooc-badge-477643
+name: projects/dsc-uniandes-20262/locations/us-central1/functions/mooc-badge
+serviceConfig:
+  availableMemory: 256Mi
+  ingressSettings: ALLOW_INTERNAL_ONLY
+  maxInstanceCount: 3
+  serviceAccountEmail: mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com
+state: ACTIVE
+updateTime: '2026-11-28T20:07:46.901602645Z'
+
+== Topics y suscripciones
+projects/dsc-uniandes-20262/topics/mooc-tasks
+projects/dsc-uniandes-20262/topics/mooc-badges
+NAME                                            TOPIC        PUSH_ENDPOINT
+mooc-tasks-push                                 mooc-tasks   https://mooc-worker-88193133859.us-central1.run.app/pubsub/push
+eventarc-us-central1-mooc-badge-477643-sub-115  mooc-badges  https://mooc-badge-mhuknn2hva-uc.a.run.app?__GCP_CloudEventsMode=CUSTOM_PUBSUB_projects%2Fdsc-uniandes-20262%2Ftopics%2Fmooc-badges
+
+== Recursos etiquetados por Terraform (Cloud Run)
+NAME         VERSION  LATEST_READY_REVISION_NAME  URL
+mooc-api     b4e5714  mooc-api-00008-rxz          https://mooc-api-mhuknn2hva-uc.a.run.app
+mooc-badge            mooc-badge-00001-zuz        https://mooc-badge-mhuknn2hva-uc.a.run.app
+mooc-web     899684d  mooc-web-00001-wrp          https://mooc-web-mhuknn2hva-uc.a.run.app
+mooc-worker  b4e5714  mooc-worker-00007-gr7       https://mooc-worker-mhuknn2hva-uc.a.run.app

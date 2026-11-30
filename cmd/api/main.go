@@ -16,13 +16,13 @@ import (
 	"syscall"
 	"time"
 
-	"mooc-platform/internal/api"
-	"mooc-platform/internal/auth"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/database"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
-	"mooc-platform/internal/telemetry"
+	"mooc-platform.local/internal/api"
+	"mooc-platform.local/internal/auth"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/database"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
+	"mooc-platform.local/internal/telemetry"
 )
 
 func main() {

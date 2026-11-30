@@ -1,0 +1,21 @@
+# Estado, planes y proveedores de Terraform: nunca se versionan.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Valores del entorno y del backend: solo se versionan las plantillas.
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+
+# Zip del codigo de la funcion (lo genera archive_file en cada plan).
+.build/
+
+# .terraform.lock.hcl SI se versiona: fija las versiones de los proveedores.
+
+# Salidas de plan/apply: las evidencias curadas van en docs/entrega5/evidencias.
+*.txt

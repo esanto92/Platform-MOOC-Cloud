@@ -33,12 +33,12 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/mailer"
-	"mooc-platform/internal/metrics"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/mailer"
+	"mooc-platform.local/internal/metrics"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
 )
 
 // tracer emite los spans de los trabajos del worker. Cada job es la raiz de su
@@ -86,13 +86,29 @@ func (d *Deps) Dispatch(ctx context.Context, taskType string, payload []byte) er
 // fuente de verdad del enrutamiento; Register (asynq) y Dispatch (Pub/Sub) la
 // comparten para no duplicar la lista.
 func (d *Deps) handlers() map[string]Handler {
+	badge := d.HandleIssueBadge
+	if d.Cfg.BadgeEnFuncion() {
+		// Entrega 5: la insignia la emite la Cloud Function mooc-badge. El
+		// worker ya no la ejecuta; si le llega un mensaje viejo (publicado en
+		// el topic de tareas antes del cambio), lo reenvia al topic de la
+		// funcion en vez de descartarlo.
+		badge = d.ForwardBadge
+	}
 	return map[string]Handler{
 		queue.TaskSendEmail:    d.instrument(queue.TaskSendEmail, d.HandleSendEmail),
 		queue.TaskScanAsset:    d.instrument(queue.TaskScanAsset, d.HandleScanAsset),
 		queue.TaskTranscodeHLS: d.instrument(queue.TaskTranscodeHLS, d.HandleTranscode),
-		queue.TaskIssueBadge:   d.instrument(queue.TaskIssueBadge, d.HandleIssueBadge),
+		queue.TaskIssueBadge:   d.instrument(queue.TaskIssueBadge, badge),
 		queue.TaskReapStale:    d.instrument(queue.TaskReapStale, d.HandleReapStale),
 	}
+}
+
+// RunIssueBadge ejecuta la emision de la insignia instrumentada, SIN pasar
+// por el enrutamiento de handlers(). Lo usa la Cloud Function (Entrega 5):
+// alli BadgeEnFuncion podria ser verdadero y Dispatch enviaria la tarea a
+// ForwardBadge, que la republicaria en el topic de la propia funcion (bucle).
+func (d *Deps) RunIssueBadge(ctx context.Context, payload []byte) error {
+	return d.instrument(queue.TaskIssueBadge, d.HandleIssueBadge)(ctx, payload)
 }
 
 // Register conecta cada tipo de tarea con su handler en el mux de asynq

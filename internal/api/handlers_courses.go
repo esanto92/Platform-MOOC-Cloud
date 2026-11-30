@@ -13,8 +13,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/lib/pq"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/auth"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/auth"
 )
 
 // =====================================================================
@@ -169,8 +169,8 @@ func (s *Server) handleCreateCourse(c *gin.Context) {
 	}
 
 	if req.Tags == nil {
-    req.Tags = []string{}
-}
+		req.Tags = []string{}
+	}
 
 	var courseID string
 	err = tx.QueryRowContext(ctx, `
@@ -336,11 +336,11 @@ func (s *Server) handleListVersions(c *gin.Context) {
 	out := []gin.H{}
 	for rows.Next() {
 		var (
-			vid, status              string
-			num                      int
-			pass, req                float64
-			published                sql.NullTime
-			created                  time.Time
+			vid, status string
+			num         int
+			pass, req   float64
+			published   sql.NullTime
+			created     time.Time
 		)
 		if err := rows.Scan(&vid, &num, &status, &pass, &req, &published, &created); err != nil {
 			internalError(c, err)

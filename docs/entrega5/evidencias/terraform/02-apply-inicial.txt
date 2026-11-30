@@ -1,0 +1,205 @@
+google_service_account.sa["web"]: Importing... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["web"]: Import complete [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["worker"]: Importing... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["worker"]: Import complete [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["push"]: Importing... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["push"]: Import complete [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["api"]: Importing... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["api"]: Import complete [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s["mooc-run-admin-password"]: Importing... [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password]
+google_secret_manager_secret.s["mooc-run-admin-password"]: Import complete [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password]
+google_secret_manager_secret.s["mooc-run-s3-secret-worker"]: Importing... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker]
+google_secret_manager_secret.s["mooc-run-s3-secret-worker"]: Import complete [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker]
+google_secret_manager_secret.s["mooc-run-database-url"]: Importing... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url]
+google_secret_manager_secret.s["mooc-run-database-url"]: Import complete [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url]
+google_secret_manager_secret.s["mooc-run-s3-secret-api"]: Importing... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api]
+google_secret_manager_secret.s["mooc-run-s3-secret-api"]: Import complete [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api]
+google_secret_manager_secret.s["mooc-run-redis-password"]: Importing... [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password]
+google_secret_manager_secret.s["mooc-run-redis-password"]: Import complete [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password]
+google_pubsub_topic.tareas: Importing... [id=projects/dsc-uniandes-20262/topics/mooc-tasks]
+google_pubsub_topic.tareas: Import complete [id=projects/dsc-uniandes-20262/topics/mooc-tasks]
+google_cloud_run_v2_service.servicio["web"]: Importing... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web]
+google_cloud_run_v2_service.servicio["web"]: Import complete [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web]
+google_cloud_run_v2_service.servicio["api"]: Importing... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+google_cloud_run_v2_service.servicio["api"]: Import complete [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+google_cloud_run_v2_service.servicio["worker"]: Importing... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloud_run_v2_service.servicio["worker"]: Import complete [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_pubsub_subscription.tareas_push: Importing... [id=projects/dsc-uniandes-20262/subscriptions/mooc-tasks-push]
+google_pubsub_subscription.tareas_push: Import complete [id=projects/dsc-uniandes-20262/subscriptions/mooc-tasks-push]
+google_project_service.apis["run.googleapis.com"]: Creating...
+google_project_service.apis["artifactregistry.googleapis.com"]: Creating...
+google_project_service.apis["secretmanager.googleapis.com"]: Creating...
+google_project_service.apis["eventarc.googleapis.com"]: Creating...
+google_project_service.apis["cloudbuild.googleapis.com"]: Creating...
+google_project_service.apis["pubsub.googleapis.com"]: Creating...
+google_project_service.apis["iam.googleapis.com"]: Creating...
+google_project_service.apis["cloudfunctions.googleapis.com"]: Creating...
+google_project_service.apis["pubsub.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/pubsub.googleapis.com]
+google_project_service.apis["iam.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/iam.googleapis.com]
+google_project_service.apis["secretmanager.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/secretmanager.googleapis.com]
+google_project_service.apis["run.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/run.googleapis.com]
+google_project_service.apis["cloudbuild.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/cloudbuild.googleapis.com]
+google_project_service.apis["artifactregistry.googleapis.com"]: Creation complete after 7s [id=dsc-uniandes-20262/artifactregistry.googleapis.com]
+google_project_service.apis["cloudfunctions.googleapis.com"]: Still creating... [00m10s elapsed]
+google_project_service.apis["eventarc.googleapis.com"]: Still creating... [00m10s elapsed]
+google_project_service.apis["eventarc.googleapis.com"]: Still creating... [00m20s elapsed]
+google_project_service.apis["cloudfunctions.googleapis.com"]: Still creating... [00m20s elapsed]
+google_project_service.apis["cloudfunctions.googleapis.com"]: Creation complete after 26s [id=dsc-uniandes-20262/cloudfunctions.googleapis.com]
+google_project_service.apis["eventarc.googleapis.com"]: Creation complete after 26s [id=dsc-uniandes-20262/eventarc.googleapis.com]
+google_pubsub_topic.insignias: Creating...
+google_secret_manager_secret.s3_funcion: Creating...
+google_storage_bucket.fuentes: Creating...
+google_service_account.sa["disparo"]: Creating...
+google_service_account.sa["web"]: Modifying... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s["mooc-run-s3-secret-api"]: Modifying... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api]
+google_secret_manager_secret.s["mooc-run-s3-secret-worker"]: Modifying... [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker]
+google_secret_manager_secret.s["mooc-run-admin-password"]: Modifying... [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password]
+google_secret_manager_secret.s["mooc-run-redis-password"]: Modifying... [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password]
+google_pubsub_topic.tareas: Modifying... [id=projects/dsc-uniandes-20262/topics/mooc-tasks]
+google_pubsub_topic.tareas: Modifications complete after 1s [id=projects/dsc-uniandes-20262/topics/mooc-tasks]
+google_service_account.sa["funcion"]: Creating...
+google_secret_manager_secret.s["mooc-run-admin-password"]: Modifications complete after 1s [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password]
+google_service_account.sa["build_fun"]: Creating...
+google_secret_manager_secret.s["mooc-run-redis-password"]: Modifications complete after 1s [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password]
+google_service_account.sa["worker"]: Modifying... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s["mooc-run-s3-secret-api"]: Modifications complete after 1s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api]
+google_service_account.sa["api"]: Modifying... [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret.s["mooc-run-s3-secret-worker"]: Modifications complete after 1s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker]
+google_secret_manager_secret.s["mooc-run-database-url"]: Modifying... [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url]
+google_secret_manager_secret.s3_funcion: Creation complete after 1s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-badge]
+google_secret_manager_secret.s["mooc-run-database-url"]: Modifications complete after 0s [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url]
+google_pubsub_topic.insignias: Creation complete after 2s [id=projects/dsc-uniandes-20262/topics/mooc-badges]
+google_storage_bucket.fuentes: Creation complete after 2s [id=dsc-uniandes-20262-mooc-funciones]
+google_storage_bucket_object.funcion: Creating...
+google_storage_bucket_object.funcion: Creation complete after 1s [id=dsc-uniandes-20262-mooc-funciones-insignia-e71099fc7826f775f7a54d75aa237c8c.zip]
+google_service_account.sa["worker"]: Modifications complete after 9s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["api"]: Modifications complete after 9s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["disparo"]: Still creating... [00m10s elapsed]
+google_service_account.sa["web"]: Still modifying... [id=projects/dsc-uniandes-20262/serviceAcco...uniandes-20262.iam.gserviceaccount.com, 00m10s elapsed]
+google_service_account.sa["funcion"]: Still creating... [00m10s elapsed]
+google_service_account.sa["build_fun"]: Still creating... [00m10s elapsed]
+google_service_account.sa["funcion"]: Creation complete after 14s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["disparo"]: Still creating... [00m20s elapsed]
+google_service_account.sa["web"]: Still modifying... [id=projects/dsc-uniandes-20262/serviceAcco...uniandes-20262.iam.gserviceaccount.com, 00m20s elapsed]
+google_service_account.sa["build_fun"]: Still creating... [00m20s elapsed]
+google_service_account.sa["build_fun"]: Creation complete after 20s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["web"]: Modifications complete after 21s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account.sa["disparo"]: Creation complete after 24s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_service_account_iam_member.pubsub_firma_disparo: Creating...
+google_secret_manager_secret_iam_member.s3_funcion: Creating...
+google_service_account_iam_member.pubsub_firma_push: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-admin-password/api"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/api"]: Creating...
+google_storage_hmac_key.funcion: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/api"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/worker"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-worker/worker"]: Creating...
+google_storage_bucket_iam_member.funcion_insignias: Creating...
+google_storage_hmac_key.funcion: Creation complete after 1s [id=projects/dsc-uniandes-20262/hmacKeys/GOOG1E…(id de acceso HMAC, omitido)]
+google_storage_bucket_iam_member.build_lee_fuentes: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-admin-password/api"]: Creation complete after 4s [id=projects/dsc-uniandes-20262/secrets/mooc-run-admin-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/worker"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/api"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-api/api"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-worker/worker"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-worker/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/funcion"]: Creating...
+google_storage_bucket_iam_member.funcion_insignias: Creation complete after 5s [id=b/mooc-dsc-uniandes-20262/roles/storage.objectUser/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com/solo-insignias/La funcion de insignias solo escribe bajo badges//resource.name.startsWith("projects/_/buckets/mooc-dsc-uniandes-20262/objects/badges/")]
+google_pubsub_topic_iam_member.publicador["insignias/api"]: Creating...
+google_secret_manager_secret_iam_member.s3_funcion: Creation complete after 5s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-badge/roles/secretmanager.secretAccessor/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["insignias/worker"]: Creating...
+google_storage_bucket_iam_member.build_lee_fuentes: Creation complete after 4s [id=b/dsc-uniandes-20262-mooc-funciones/roles/storage.objectViewer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["api-crear"]: Creating...
+google_service_account_iam_member.pubsub_firma_push: Creation complete after 6s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:service-88193133859@gcp-sa-pubsub.iam.gserviceaccount.com]
+google_service_account_iam_member.pubsub_firma_disparo: Creation complete after 6s [id=projects/dsc-uniandes-20262/serviceAccounts/mooc-badge-trigger@dsc-uniandes-20262.iam.gserviceaccount.com/roles/iam.serviceAccountTokenCreator/serviceAccount:service-88193133859@gcp-sa-pubsub.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["api-lector-bucket"]: Creating...
+google_pubsub_topic_iam_member.publicador["tareas/funcion"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/worker"]: Creation complete after 9s [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["build-imagenes"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-redis-password/worker"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/secrets/mooc-run-redis-password/roles/secretmanager.secretAccessor/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["api-metricas"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-s3-secret-api/api"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/secrets/mooc-run-s3-secret-api/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["web-logs"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/api"]: Still creating... [00m10s elapsed]
+google_pubsub_topic_iam_member.publicador["tareas/funcion"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["worker-objetos"]: Creating...
+google_pubsub_topic_iam_member.publicador["insignias/api"]: Creation complete after 9s [id=projects/dsc-uniandes-20262/topics/mooc-badges/roles/pubsub.publisher/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["insignias/worker"]: Creation complete after 9s [id=projects/dsc-uniandes-20262/topics/mooc-badges/roles/pubsub.publisher/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["web-metricas"]: Creating...
+google_project_iam_member.rol["build-logs"]: Creating...
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/funcion"]: Creation complete after 9s [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_iam_member.lector["mooc-run-database-url/api"]: Creation complete after 14s [id=projects/dsc-uniandes-20262/secrets/mooc-run-database-url/roles/secretmanager.secretAccessor/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["tareas/api"]: Creating...
+google_project_iam_member.rol["worker-logs"]: Creating...
+google_storage_bucket_iam_member.medios["api-crear"]: Creation complete after 10s [id=b/mooc-dsc-uniandes-20262/roles/storage.objectCreator/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_storage_bucket_iam_member.medios["api-leer"]: Creating...
+google_storage_bucket_iam_member.medios["api-lector-bucket"]: Still creating... [00m10s elapsed]
+google_pubsub_topic_iam_member.publicador["tareas/api"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["api-logs"]: Creating...
+google_project_iam_member.rol["build-imagenes"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["api-metricas"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["web-logs"]: Still creating... [00m10s elapsed]
+google_storage_bucket_iam_member.medios["api-lector-bucket"]: Creation complete after 14s [id=b/mooc-dsc-uniandes-20262/roles/storage.legacyBucketReader/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["tareas/worker"]: Creating...
+google_storage_bucket_iam_member.medios["worker-objetos"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["build-imagenes"]: Creation complete after 13s [id=dsc-uniandes-20262/roles/artifactregistry.writer/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["funcion-logs"]: Creating...
+google_project_iam_member.rol["web-logs"]: Creation complete after 13s [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["worker-metricas"]: Creating...
+google_project_iam_member.rol["api-metricas"]: Creation complete after 14s [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_secret_manager_secret_version.s3_funcion: Creating...
+google_project_iam_member.rol["web-metricas"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["build-logs"]: Still creating... [00m10s elapsed]
+google_secret_manager_secret_version.s3_funcion: Creation complete after 1s [id=projects/88193133859/secrets/mooc-run-s3-secret-badge/versions/1]
+google_storage_bucket_iam_member.medios["api-leer"]: Creation complete after 9s [id=b/mooc-dsc-uniandes-20262/roles/storage.objectViewer/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["worker-logs"]: Still creating... [00m10s elapsed]
+google_storage_bucket_iam_member.medios["worker-objetos"]: Creation complete after 13s [id=b/mooc-dsc-uniandes-20262/roles/storage.objectUser/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_topic_iam_member.publicador["tareas/worker"]: Creation complete after 5s [id=projects/dsc-uniandes-20262/topics/mooc-tasks/roles/pubsub.publisher/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["worker-logs"]: Creation complete after 14s [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["build-logs"]: Creation complete after 14s [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["web-metricas"]: Creation complete after 14s [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-web@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["api-logs"]: Creation complete after 9s [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-api@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["funcion-logs"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["worker-metricas"]: Still creating... [00m10s elapsed]
+google_project_iam_member.rol["worker-metricas"]: Creation complete after 10s [id=dsc-uniandes-20262/roles/monitoring.metricWriter/serviceAccount:mooc-worker@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_project_iam_member.rol["funcion-logs"]: Creation complete after 11s [id=dsc-uniandes-20262/roles/logging.logWriter/serviceAccount:mooc-badge-fn@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_cloudfunctions2_function.insignia: Creating...
+google_cloud_run_v2_service.servicio["web"]: Modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web]
+google_cloud_run_v2_service.servicio["worker"]: Modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloud_run_v2_service.servicio["api"]: Modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api]
+google_cloud_run_v2_service.servicio["web"]: Modifications complete after 2s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web]
+google_cloud_run_v2_service.servicio["worker"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker, 00m10s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m10s elapsed]
+google_cloud_run_v2_service.servicio["worker"]: Modifications complete after 12s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker]
+google_cloud_run_v2_service_iam_member.push_invoca_worker: Creating...
+google_cloud_run_v2_service_iam_member.push_invoca_worker: Creation complete after 5s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-worker/roles/run.invoker/serviceAccount:mooc-pubsub-push@dsc-uniandes-20262.iam.gserviceaccount.com]
+google_pubsub_subscription.tareas_push: Modifying... [id=projects/dsc-uniandes-20262/subscriptions/mooc-tasks-push]
+google_pubsub_subscription.tareas_push: Modifications complete after 1s [id=projects/dsc-uniandes-20262/subscriptions/mooc-tasks-push]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m20s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m30s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m40s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 00m50s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m00s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m10s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m20s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m30s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m40s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 01m50s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 02m00s elapsed]
+google_cloud_run_v2_service.servicio["api"]: Still modifying... [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api, 02m10s elapsed]
+
+Error: Error waiting for Updating Service: Error code 9, message: The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable within the allocated timeout. This can happen when the container port is misconfigured or if the timeout is too short. The health check timeout can be extended. Logs for this revision might contain more information.
+
+Logs URL: https://console.cloud.google.com/logs/viewer?project=dsc-uniandes-20262&resource=cloud_run_revision/service_name/mooc-api/revision_name/mooc-api-00006-nkq&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22mooc-api%22%0Aresource.labels.revision_name%3D%22mooc-api-00006-nkq%22 
+For more troubleshooting guidance, see https://docs.cloud.google.com/run/docs/troubleshooting#container-failed-to-start
+
+  with google_cloud_run_v2_service.servicio["api"],
+  on cloudrun.tf line 118, in resource "google_cloud_run_v2_service" "servicio":
+ 118: resource "google_cloud_run_v2_service" "servicio" {
+
+
+Error: Error creating function: googleapi: Error 403: Validation failed for trigger projects/dsc-uniandes-20262/locations/us-central1/triggers/mooc-badge-699454: Caller does not have required permission to use project dsc-uniandes-20262. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=dsc-uniandes-20262 and then retry. Propagation of the new permission may take a few minutes.
+
+  with google_cloudfunctions2_function.insignia,
+  on funcion.tf line 84, in resource "google_cloudfunctions2_function" "insignia":
+  84: resource "google_cloudfunctions2_function" "insignia" {
+

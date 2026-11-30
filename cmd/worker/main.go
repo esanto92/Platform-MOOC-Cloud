@@ -27,15 +27,15 @@ import (
 	"github.com/hibiken/asynq"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/config"
-	"mooc-platform/internal/database"
-	"mooc-platform/internal/mailer"
-	"mooc-platform/internal/pubsubpush"
-	"mooc-platform/internal/queue"
-	"mooc-platform/internal/storage"
-	"mooc-platform/internal/tasks"
-	"mooc-platform/internal/telemetry"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/config"
+	"mooc-platform.local/internal/database"
+	"mooc-platform.local/internal/mailer"
+	"mooc-platform.local/internal/pubsubpush"
+	"mooc-platform.local/internal/queue"
+	"mooc-platform.local/internal/storage"
+	"mooc-platform.local/internal/tasks"
+	"mooc-platform.local/internal/telemetry"
 )
 
 func main() {

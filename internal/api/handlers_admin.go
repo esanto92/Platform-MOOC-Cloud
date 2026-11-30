@@ -11,8 +11,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/auth"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/auth"
 )
 
 // =====================================================================
@@ -262,11 +262,11 @@ func (s *Server) handleAdminAudit(c *gin.Context) {
 	out := []gin.H{}
 	for rows.Next() {
 		var (
-			id                            int64
-			actorID                       sql.NullString
-			act, entType, entID, ip       string
-			meta                          []byte
-			created                       time.Time
+			id                      int64
+			actorID                 sql.NullString
+			act, entType, entID, ip string
+			meta                    []byte
+			created                 time.Time
 		)
 		if err := rows.Scan(&id, &actorID, &act, &entType, &entID, &meta, &ip, &created); err != nil {
 			internalError(c, err)

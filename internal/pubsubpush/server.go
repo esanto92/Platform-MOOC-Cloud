@@ -28,7 +28,7 @@ import (
 
 	"google.golang.org/api/idtoken"
 
-	"mooc-platform/internal/tasks"
+	"mooc-platform.local/internal/tasks"
 )
 
 // pushEnvelope es el cuerpo que Pub/Sub envia a un endpoint push.

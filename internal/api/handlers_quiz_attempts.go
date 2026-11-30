@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/audit"
-	"mooc-platform/internal/metrics"
-	"mooc-platform/internal/progress"
+	"mooc-platform.local/internal/audit"
+	"mooc-platform.local/internal/metrics"
+	"mooc-platform.local/internal/progress"
 )
 
 // =====================================================================

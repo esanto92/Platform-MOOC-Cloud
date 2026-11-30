@@ -7,9 +7,25 @@ Contexto para Claude Code al trabajar sobre este repositorio.
 Plataforma MOOC (cursos masivos abiertos en linea) del curso ISIS4426
 "Desarrollo de Soluciones Cloud" (Universidad de los Andes). Backend en Go
 (monolito modular + workers asincronos) y frontend Next.js que actua como BFF.
-Las cuatro entregas estan terminadas: 1 (backend local), 2 (despliegue en dos
-VMs de Google Cloud), 3 (arquitectura elastica con MIG y balanceador) y 4
-(Cloud Run + Cloud Pub/Sub). **La API esta desplegada en su estado final.**
+Entregas terminadas: 1 (backend local), 2 (despliegue en dos VMs de Google
+Cloud), 3 (arquitectura elastica con MIG y balanceador) y 4 (Cloud Run +
+Cloud Pub/Sub). **Entrega 5 en curso** (rama `entrega5-serverless`): la
+emision de insignias se migro a una Cloud Function de 2a generacion
+(`mooc-badge`, activada por el topic `mooc-badges` via Eventarc) y todo el
+despliegue pasa a Terraform (`deploy/terraform/`). Ver
+[`docs/entrega5/arquitectura.md`](docs/entrega5/arquitectura.md).
+
+- **Entrega 5:** la API publica `badge:issue` en `mooc-badges`
+  (`PUBSUB_BADGE_TOPIC`). La funcion (`funcion_insignia.go` en la raiz, que el
+  buildpack de Go exige, y `internal/funcion/`) ejecuta el mismo
+  `tasks.HandleIssueBadge` via `RunIssueBadge`, nunca via `Dispatch`. Con
+  `PUBSUB_BADGE_TOPIC` definido el worker NO emite insignias: las reenvia a
+  `mooc-badges` (`ForwardBadge`). La funcion no debe recibir
+  `PUBSUB_BADGE_TOPIC` (se forzaria un bucle); `construir` lo vacia.
+- **Terraform** gestiona Cloud Run, Pub/Sub, la funcion, cuentas, permisos y
+  contenedores de secretos. Los recursos de la Entrega 4 se adoptan con
+  `imports.tf`. `deploy/gcp/cloudrun.sh` queda como referencia historica: no
+  mezclarlo con Terraform (lo que cambie a mano, Terraform lo revierte).
 
 - La arquitectura vigente es la de la **Entrega 4**:
   [`docs/entrega4/arquitectura.md`](docs/entrega4/arquitectura.md). Tres
@@ -265,7 +281,13 @@ docker compose up -d --build --no-deps web   # reconstruye solo el frontend
 ./docs/entrega1/testdata/smoke.sh   # prueba de humo de extremo a extremo
 "./docs/entrega3/FuncionalidadFront/PruebaAccesibilidad/ejecutar.sh"   # auditoria WCAG 2.2 AA
 
-# Nube (ver docs/entrega4/arquitectura.md seccion 8)
+# Nube, Entrega 5 (ver deploy/terraform/README.md)
+CLOUD_BUILD=1 ./deploy/gcp/build.sh api worker web       # exige arbol limpio
+cd deploy/terraform && terraform init -backend-config=backend.hcl
+terraform plan -out=tfplan && terraform apply tfplan
+./deploy/gcp/verificar-e5.sh estado|emitir <inscripcion>|duplicar <inscripcion>
+
+# Nube, Entrega 4 con scripts (historico; ver docs/entrega4/arquitectura.md seccion 8)
 export PROJECT=dsc-uniandes-20262
 ./deploy/gcp/build.sh api web worker                     # exige arbol limpio
 ./deploy/gcp/cloudrun.sh apis red secretos

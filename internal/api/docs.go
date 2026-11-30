@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"mooc-platform/internal/openapi"
+	"mooc-platform.local/internal/openapi"
 )
 
 // handleOpenAPISpec entrega el contrato crudo. Es lo que consume Swagger UI y

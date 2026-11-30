@@ -1,0 +1,17 @@
+Acquiring state lock. This may take a few moments...
+google_cloud_run_v2_service_iam_member.publico["api"]: Creating...
+google_cloud_run_v2_service_iam_member.publico["web"]: Creating...
+google_cloudfunctions2_function.insignia: Creating...
+google_cloud_run_v2_service_iam_member.publico["api"]: Creation complete after 6s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-api/roles/run.invoker/allUsers]
+google_cloud_run_v2_service_iam_member.publico["web"]: Creation complete after 6s [id=projects/dsc-uniandes-20262/locations/us-central1/services/mooc-web/roles/run.invoker/allUsers]
+google_cloudfunctions2_function.insignia: Still creating... [00m10s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m20s elapsed]
+google_cloudfunctions2_function.insignia: Still creating... [00m30s elapsed]
+
+Error: Error waiting to create function: Error waiting for Creating function: Error code 3, message: Build failed with status: FAILURE and message: Access to bucket gcf-v2-sources-88193133859-us-central1 denied. You must grant Storage Object Viewer permission to mooc-fn-build@dsc-uniandes-20262.iam.gserviceaccount.com. If you are using VPC Service Controls, you must also grant it access to your service perimeter.
+. For more details see the logs at https://console.cloud.google.com/cloud-build/builds;region=us-central1/69bbe2bd-baf5-4a2c-9ba2-b986093c0da5?project=88193133859.
+
+  with google_cloudfunctions2_function.insignia,
+  on funcion.tf line 84, in resource "google_cloudfunctions2_function" "insignia":
+  84: resource "google_cloudfunctions2_function" "insignia" {
+

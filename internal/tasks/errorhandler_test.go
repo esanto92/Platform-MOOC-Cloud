@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"mooc-platform/internal/audit"
+	"mooc-platform.local/internal/audit"
 )
 
 // Driver falso: solo registra las sentencias que llegan por ExecContext y si
