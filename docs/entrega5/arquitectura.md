@@ -11,7 +11,9 @@ la arquitectura lógica sigue en
 [`../entrega1/ARQUITECTURA.md`](../entrega1/ARQUITECTURA.md).
 
 Las instrucciones reproducibles de despliegue están en
-[`../../deploy/terraform/README.md`](../../deploy/terraform/README.md).
+[`../../deploy/terraform/README.md`](../../deploy/terraform/README.md), las
+evidencias en [`evidencias/`](evidencias/README.md) y el video de sustentación
+en [MOOC Platform - Entrega 5](https://uniandes-my.sharepoint.com/:v:/g/personal/bi_herrera_uniandes_edu_co/IQCYxJIpmv0KRLPW1TNv82iJATlTACoXl-IEBr6N7N_m2Pc?e=SJyWF9).
 
 ## 1. Cambios frente a la Entrega 4
 

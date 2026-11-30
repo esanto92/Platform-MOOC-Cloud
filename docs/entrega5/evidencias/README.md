@@ -1,5 +1,9 @@
 # Evidencias de la Entrega 5
 
+**Video de sustentación:** [MOOC Platform - Entrega 5](https://uniandes-my.sharepoint.com/:v:/g/personal/bi_herrera_uniandes_edu_co/IQCYxJIpmv0KRLPW1TNv82iJATlTACoXl-IEBr6N7N_m2Pc?e=SJyWF9)
+(explicación de la migración, despliegue y actualización con Terraform, y una
+tarea real desde Pub/Sub hasta la función).
+
 Salidas reales del despliegue del 28-11-2026 en el proyecto
 `dsc-uniandes-20262`. Los identificadores de acceso HMAC se reemplazaron por
 `GOOG1E…`; ningún archivo contiene valores de secretos (Terraform los marca
