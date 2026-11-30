@@ -1,6 +1,8 @@
 # Plataforma MOOC
 
-## ***VIDEO SUSTENTACIÓN ENTREGA 4:***  [MOOC Platform - Entrega 4](https://youtu.be/UKYf_Q5Nzx4)
+## ***VIDEO SUSTENTACIÓN ENTREGA 5:***  [MOOC Platform - Entrega 5](https://uniandes-my.sharepoint.com/:v:/g/personal/bi_herrera_uniandes_edu_co/IQCYxJIpmv0KRLPW1TNv82iJATlTACoXl-IEBr6N7N_m2Pc?e=SJyWF9)
+
+Video de la Entrega 4: [MOOC Platform - Entrega 4](https://youtu.be/UKYf_Q5Nzx4)
 
 Plataforma de cursos masivos abiertos en linea (MOOC).
 Backend en Go (monolito modular + workers asincronos) y frontend Next.js (BFF),
@@ -38,14 +40,24 @@ Pub/Sub** para las tareas asincronas.
 | Script y reporte de escalamiento (Entrega 4) | [`deploy/gcp/escalamiento-e4.sh`](deploy/gcp/escalamiento-e4.sh), [`docs/entrega4/resultados-escalamiento/`](docs/entrega4/resultados-escalamiento/) |
 | URL del frontend (Entrega 4, Cloud Run) | https://mooc-web-mhuknn2hva-uc.a.run.app |
 | URL del backend (Entrega 4, Cloud Run) | https://mooc-api-mhuknn2hva-uc.a.run.app/api/v1 (estado en `/readyz`) |
+| **Serverless e infraestructura como codigo (Entrega 5)**: analisis de oportunidades, funcion de insignias y diagrama | [`docs/entrega5/arquitectura.md`](docs/entrega5/arquitectura.md), [`docs/entrega5/diagramas/`](docs/entrega5/diagramas/) |
+| Codigo de la Cloud Function (Entrega 5) | [`funcion_insignia.go`](funcion_insignia.go), [`internal/funcion/`](internal/funcion/) |
+| Terraform e instrucciones de despliegue (Entrega 5) | [`deploy/terraform/README.md`](deploy/terraform/README.md) |
+| Evidencias del despliegue y de una tarea real (Entrega 5) | [`docs/entrega5/evidencias/`](docs/entrega5/evidencias/) |
+| Script de verificacion de la funcion (Entrega 5) | [`deploy/gcp/verificar-e5.sh`](deploy/gcp/verificar-e5.sh) |
+| Video de sustentacion (Entrega 5) | [MOOC Platform - Entrega 5](https://uniandes-my.sharepoint.com/:v:/g/personal/bi_herrera_uniandes_edu_co/IQCYxJIpmv0KRLPW1TNv82iJATlTACoXl-IEBr6N7N_m2Pc?e=SJyWF9) |
 
 Las credenciales de la nube se entregan al equipo docente por el canal privado
 del curso, nunca en este repositorio.
 
 ## Arquitectura actual (despliegue en Google Cloud)
 
-La arquitectura vigente es la de la Entrega 4 (Cloud Run + Cloud Pub/Sub),
-descrita en [`docs/entrega4/arquitectura.md`](docs/entrega4/arquitectura.md):
+La arquitectura vigente es la de la Entrega 5: la de la Entrega 4 (Cloud Run +
+Cloud Pub/Sub, descrita en [`docs/entrega4/arquitectura.md`](docs/entrega4/arquitectura.md))
+mas la emision de insignias en una **Cloud Function** activada por Pub/Sub y
+todo el despliegue gestionado con **Terraform**
+([`docs/entrega5/arquitectura.md`](docs/entrega5/arquitectura.md)). De la
+Entrega 4 se conservan:
 
 - tres servicios de **Cloud Run** (`mooc-web`, `mooc-api`, `mooc-worker`),
   cada uno con escalamiento automatico de 0 a 3 instancias;
